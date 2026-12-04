@@ -4,6 +4,16 @@
 
 # Release Note
 
+### v2.3.1
+
+**일부 Node 실행 환경에서 `realmap-collection`을 불러오지 못하던 문제 수정**
+
+패키지가 ES 모듈로 선언되지 않아, Vercel 서버리스 함수처럼 `require`로 모듈을 읽는 환경에서 `generateDummyData` 등을 불러올 때 `SyntaxError: Unexpected token 'export'`가 났습니다. `package.json`에 `"type": "module"`을 넣어 ES 모듈로 인식되게 했습니다.
+
+**한국 지도 출처 주소 변경**
+
+통계청이 국가데이터처로 개편되면서 통계지리정보서비스(SGIS)의 주소가 바뀌었습니다. 시도(`kr-sido`)·시군구(`kr-sigun`)·읍면동(`kr-dong`) 지도의 라이선스 정보에 들어 있는 출처 주소를 `https://sgis.mods.go.kr/view/index`로 바꿨습니다. 지도 영역과 속성은 바뀌지 않았습니다.
+
 ### v2.3.0
 
 **국가별 세계지도(`world`)·미국 주 지도(`usa-state`)에 영문이름 속성 `en-name` 추가**
